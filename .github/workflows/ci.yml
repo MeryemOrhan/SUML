@@ -53,9 +53,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # 5 + 6. Build the image from the committed Dockerfile for
-      #        Intel/AMD (amd64) and Apple Silicon (arm64), then push it.
-      #        If the build fails, nothing is pushed.
+    
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:

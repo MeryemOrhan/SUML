@@ -2,7 +2,7 @@ import streamlit as st
 from predict import predict
 
 # Explain what the app predicts and what the user should enter.
-st.title("Iris Species Predictor")
+st.title("test")
 st.write(
     "This app predicts the species of an Iris flower "
     "(Setosa, Versicolor or Virginica). "
