@@ -1,0 +1,11 @@
+# Local virtual environment and Python cache files.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE and OS files.
+.idea/
+.DS_Store
+
+# model.joblib is NOT ignored: CI and the Docker image need it.

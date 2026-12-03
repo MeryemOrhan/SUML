@@ -1,0 +1,19 @@
+# Local virtual environment and Python cache files.
+.venv/
+__pycache__/
+*.pyc
+
+# IDE and OS files.
+.idea/
+.DS_Store
+
+# Not needed to run the app (the saved model is copied instead).
+train_model.py
+
+# Git, CI and test files are not needed to run the app.
+.git/
+.gitignore
+.github/
+tests/
+pytest.ini
+.pytest_cache/

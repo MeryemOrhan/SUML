@@ -1,0 +1,62 @@
+name: Iris CI
+
+# Run the workflow on every push.
+on:
+  push:
+
+jobs:
+  test-build-publish:
+    runs-on: ubuntu-latest
+
+    # GITHUB_TOKEN may read the code and publish packages (GHCR).
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      # 1. Get the repository code onto the runner.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # 2. Same Python version as the Docker image and model.joblib.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 3. If the test fails, the job stops here and nothing is published.
+      - name: Run tests
+        run: python -m pytest
+
+      # GHCR names must be lowercase (MeryemOrhan -> meryemorhan).
+      - name: Set image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/iris-streamlit" >> "$GITHUB_ENV"
+
+      # 4. Build the image from the committed Dockerfile.
+      #    The label links the package to this repository on GitHub.
+      - name: Build Docker image
+        run: |
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            -t "$IMAGE:latest" \
+            -t "$IMAGE:${{ github.sha }}" \
+            .
+
+      # 5. Log in to GHCR with the workflow's token (no password in this file).
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # 6. Publish the image (latest + commit-specific tag).
+      - name: Push image to GHCR
+        run: |
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:${{ github.sha }}"
