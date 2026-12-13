@@ -1,8 +1,11 @@
+import json
+from pathlib import Path
+
 import streamlit as st
 from predict import predict
 
 # Explain what the app predicts and what the user should enter.
-st.title("test")
+st.title("Iris Flower Classification")
 st.write(
     "This app predicts the species of an Iris flower "
     "(Setosa, Versicolor or Virginica). "
@@ -57,3 +60,13 @@ if st.button("Predict"):
 
     # Display the predicted species.
     st.success(f"Predicted species: {species}")
+
+metadata = json.loads(Path(__file__).with_name("model_meta.json").read_text(encoding="utf-8"))
+st.divider()
+st.subheader("Model information")
+st.write("Project version:", metadata["project_version"])
+st.write("Best model:", metadata["best_model"])
+st.write("MLflow run ID:", metadata["mlflow_run_id"])
+st.write(f"Accuracy: {metadata['metrics']['accuracy']:.2%}")
+st.link_button("Open MLflow UI", "http://127.0.0.1:5000")
+st.caption("[MLflow via localhost](http://localhost:5000)")

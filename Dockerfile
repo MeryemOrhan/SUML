@@ -9,8 +9,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the trained model and the Streamlit app.
-# predict.py looks for model.joblib one level above app/ -> /app/model.joblib
-COPY model.joblib .
 COPY app/ ./app/
 
 # Streamlit listens on this port inside the container.

@@ -17,3 +17,7 @@ train_model.py
 tests/
 pytest.ini
 .pytest_cache/
+
+mlflow.db*
+mlruns/
+mlartifacts/

@@ -3,7 +3,7 @@ import joblib
 from sklearn.datasets import load_iris
 
 # Locate the saved model file.
-model_path = Path(__file__).resolve().parent.parent / "model.joblib"
+model_path = Path(__file__).resolve().parent / "model.joblib"
 
 # Load trained model
 model = joblib.load(model_path)
