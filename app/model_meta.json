@@ -1,0 +1,13 @@
+{
+  "best_model": "KNN",
+  "metrics": {
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "roc_auc": 1.0
+  },
+  "mlflow_run_id": "fb4653bb79e948a1bb892e1a4ba71dfc",
+  "project_version": "v1.0.0",
+  "registry_version": "3"
+}

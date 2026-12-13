@@ -9,3 +9,7 @@ __pycache__/
 .DS_Store
 
 # model.joblib is NOT ignored: CI and the Docker image need it.
+
+mlflow.db*
+mlruns/
+mlartifacts/
